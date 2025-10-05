@@ -1,0 +1,25 @@
+{
+  "name": "messages",
+  "version": "0.1.0",
+  "bin": {
+    "messages": "bin/messages.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/node": "24.6.2",
+    "aws-cdk": "2.1029.4",
+    "prettier": "^3.6.2",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.902.0",
+    "@aws-sdk/lib-dynamodb": "^3.902.0",
+    "aws-cdk-lib": "2.219.0",
+    "constructs": "^10.4.2"
+  }
+}
