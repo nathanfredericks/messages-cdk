@@ -54,47 +54,7 @@ export class MessagesStack extends cdk.Stack {
       assumedBy: new iam.ServicePrincipal("apigateway.amazonaws.com"),
     });
 
-    table.grantReadWriteData(apiRole);
-
-    const postIntegration = new apigateway.AwsIntegration({
-      service: "dynamodb",
-      action: "PutItem",
-      options: {
-        credentialsRole: apiRole,
-        requestTemplates: {
-          "application/json": `{
-  "TableName": "${table.tableName}",
-  "Item": {
-    "id": {
-      "S": "$context.requestId"
-    },
-    "created_at": {
-      "S": "$context.requestTimeEpoch"
-    },
-    "message": {
-      "S": "$input.path('$.message')"
-    },
-    "from": {
-      "S": "$input.path('$.from')"
-    }
-  }
-}`,
-        },
-        integrationResponses: [
-          {
-            statusCode: "201",
-            responseTemplates: {
-              "text/plain": "",
-            },
-          },
-        ],
-      },
-    });
-
-    api.root.addMethod("POST", postIntegration, {
-      methodResponses: [{ statusCode: "201" }],
-      apiKeyRequired: true,
-    });
+    table.grantReadData(apiRole);
 
     const getIntegration = new apigateway.AwsIntegration({
       service: "dynamodb",
@@ -124,7 +84,7 @@ export class MessagesStack extends cdk.Stack {
 #foreach($item in $items)
   {
     "id": "$item.id.S",
-    "created_at": "$item.created_at.S",
+    "created_at": "$item.created_at.N",
     "message": "$item.message.S",
     "from": "$item.from.S"
   }#if($foreach.hasNext),#end
